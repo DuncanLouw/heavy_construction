@@ -1,0 +1,192 @@
+# Heavy Construction: project guide
+
+A 3D building game in Godot where gravity comes from what you build. You start on a tiny planet and keep building until the construction itself is a planet or a spaceship.
+
+**Plan:** one small step at a time. First a flat world with normal gravity, then a round planet, then layers with their own gravity.
+
+**About this guide:** this is my reference for the project: setup, conventions, 3D basics, the design, decisions and progress. I read it to pick up where I left off. Claude keeps it up to date, so it stays complete and consistent. Notes for AI assistants are in the last section.
+
+---
+
+## Setup
+
+|               |                                                                                         |
+| ------------- | --------------------------------------------------------------------------------------- |
+| Engine        | Godot 4.7, **Compatibility** renderer (runs on weaker hardware; can be changed later)   |
+| Language      | GDScript                                                                                |
+| 3D physics    | Jolt Physics                                                                            |
+| Window        | Stretch mode `canvas_items` / `expand`                                                  |
+| Art           | None yet: only simple shapes (cubes, beams, platforms)                                  |
+
+---
+
+## Folders
+
+```
+heavy_construction/
+├── README.md            ← the repo's front page on GitHub
+├── LICENSE.md           ← Prosperity Public License 3.0.0
+├── PERMISSIONS.md       ← what I allow on top of the license
+├── project_guide.md     ← this file
+├── main.tscn            ← the main scene (planned)
+├── scenes/              ← other scenes, such as the player (planned)
+├── scripts/             ← all .gd scripts (planned)
+└── debug/               ← test scenes and scripts, kept apart from the game (planned)
+```
+
+---
+
+## Naming conventions
+
+Godot's official style, the same as in my chess project.
+
+| What                                                  | Style                                 | Example                            |
+| ----------------------------------------------------- | ------------------------------------- | ---------------------------------- |
+| Files and folders                                     | snake_case, all lowercase             | `player.gd`, `main.tscn`           |
+| Nodes in the scene tree                               | PascalCase                            | `Platform`, `Player`               |
+| `class_name`                                          | PascalCase                            | `class_name Player`                |
+| Variables and functions                               | snake_case                            | `move_speed`, `get_gravity_at()`   |
+| Constants                                             | CONSTANT_CASE                         | `JUMP_VELOCITY`                    |
+| Enums                                                 | PascalCase name, CONSTANT_CASE values | `enum Shape { CUBE, BEAM }`        |
+| Signals                                               | snake_case, past tense                | `piece_placed`                     |
+| Private (only used inside its own script)             | starts with `_`                       | `_is_falling`                      |
+
+- **Rename and move files inside Godot's FileSystem dock**, not Windows Explorer, so references update.
+- A script and its scene share a name: `player.gd` + `player.tscn`, root node `Player`.
+- Indent with tabs (Godot's default). Write `not`, `and`, `or`.
+
+---
+
+## 3D basics
+
+**Directions and sizes**
+
+- 1 unit = 1 metre. Build at real sizes, because Godot's physics is tuned for that.
+- **X** (red) is left/right, **Y** (green) is up/down, **Z** (blue) is front/back. "Forward" is **minus Z**.
+- In 2D, Y points down. In 3D, **Y points up**.
+
+**Anything solid has three parts**
+
+| Part        | Node                                                         | What it does                        |
+| ----------- | ------------------------------------------------------------ | ----------------------------------- |
+| The body    | `StaticBody3D` (doesn't move), `CharacterBody3D` (player), `RigidBody3D` (physics moves it) | How it behaves |
+| The look    | `MeshInstance3D`                                             | What you see. It isn't solid        |
+| The shape   | `CollisionShape3D`                                           | What you bump into. It's invisible  |
+
+- Change sizes on the mesh and the shape (their **Size**), not with the node's Scale.
+- A 3D scene also needs a `Camera3D` and a light, or you see nothing when you run it. The light and sky in the editor are only a preview until you add them to the scene.
+
+**Simple shapes**
+
+- `MeshInstance3D` has ready-made meshes: box, sphere, cylinder, capsule, plane and more.
+- `CSGBox3D` and the other CSG nodes are quick for trying things out: one node with the look and (with **Use Collision**) the solid shape, and they can cut holes in each other. Godot's docs say they're only meant for prototyping, because they cost a lot of CPU time. Building pieces in the game should use the three parts above.
+
+**Moving around in the 3D editor**
+
+- Hold the **right mouse button** to look around, and fly with **W A S D** (**E** up, **Q** down).
+- Hold the **middle mouse button** to turn around the centre of the view.
+- **F** centres the view on the selected node.
+
+**Gravity**
+
+- Gravity is an acceleration: 9.8 metres per second, every second (m/s²). It's 1 g, and it's Godot's default.
+- A body's `get_gravity()` returns the gravity at that body as a direction and strength. Using it instead of a fixed "down" means the player's code can stay mostly the same when gravity changes later.
+
+---
+
+## Design
+
+### The idea
+
+- Start on a tiny planet, run out of space, build up, and keep going until the construction is a planet or a spaceship.
+- The joy of building is the motivation for now. More ideas can come with space travel.
+- How the player customizes their planet is a core feature. Lopsided gravity is a feature, not a bug.
+
+### Words
+
+- **Core:** the small starter planet in the middle.
+- **Layer:** a round shell wrapped around the core.
+- **Height:** distance from the middle of the core. Not from the centre of gravity, because that moves when a build is lopsided.
+- **Dense material:** the made-up material that has gravity. It's about 90,000 times denser than steel, so normal materials need no gravity calculation.
+
+### How gravity works
+
+- **Real physics in the main game.** Other rules (such as gravity that fades faster) are only for debugging and experiments.
+- **A complete, even layer doesn't pull on anything inside it** (the shell theorem). The close part is strong but small, the far part weak but huge, and they cancel out.
+- **A layer with gaps does pull.** That's how players can get upside-down floors.
+- **Cutting a repeating pattern into a layer** makes the ceiling pull only when you're near it. The effect reaches roughly as far as one square of the pattern is wide.
+
+### Building
+
+- **Layers** for building big: one section is built, and a tool repeats it around the whole layer.
+- **Custom building** for anything else.
+- **Layers are stretched cubes:** six square grids, like an inflated cube. Squares near the eight corners come out a bit squashed.
+
+### Calculating gravity fast
+
+- Everything belongs to one **container** (each object, room and container stores its container's id). Containers hold smaller containers.
+- Each container stores its total mass, its centre of mass and its size.
+- **Far away, a container counts as one point.** Closer than twice its own width, it's opened and its contents are used instead.
+- Containers split into 8, meeting at a corner, so there are 7 others around the one you're in (27 would mean 26).
+- Adding or removing something only updates the containers it's in.
+- A **debug button** recalculates everything from scratch. If the result differs, one of the "adding part" functions has a bug.
+- All gravity goes through one function, so it can be replaced or made faster later without changing the rest of the game.
+
+---
+
+## Status
+
+- [x] Project created: Godot 4.7, Compatibility renderer, Git repository with a first commit (19 Dec 2026).
+- [x] License, permissions, README and this guide (19 Dec, written by Claude).
+- **First playable: a flat world**
+  - [ ] 1. A platform with light, sky and a camera that stays still
+  - [ ] 2. A player that falls, lands, walks and jumps with 1 g everywhere
+  - [ ] 3. A camera that follows the player
+- **Then**
+  - [ ] 4. A round planet, 100 m wide, that you can walk all the way around
+  - [ ] 5. One layer you can adjust, our own gravity function, and arrows that show gravity
+  - [ ] 6. The repeating pattern tool with cut-outs
+  - [ ] 7. Gravity containers and the debug recalculation button
+  - [ ] 8. Custom building
+- **Later:** space travel, air, hexagon layers as an idea
+
+---
+
+## Publishing (GitHub)
+
+- **Repo = the `heavy_construction` folder** (the one with `project.godot`). Public.
+- **Commits:** start with a verb (Add, Fix, Move, Rename, Remove, Update), keep the summary around 50 characters, one change per commit. Say in the description who wrote what.
+- **Before every push:** check the file list. Anything pushed stays in the history, even if it's deleted later.
+- **Commit** `.import` and `.uid` files (Godot needs them). `.godot/` is ignored.
+- **License: Prosperity Public License 3.0.0,** the same as chess, with commercial licences by agreement. It can't be taken back for versions that are already public, but I own the game and can still sell any version.
+- The extra permissions are in their own file, so they travel with the license. The license text itself stays unchanged.
+- It's "source-available", not "open source".
+- **Assets and other people's code:** nothing marked noncommercial, and code only under a permissive license such as MIT. Otherwise I couldn't sell a commercial licence that includes it. Add a `CREDITS.md` when there's something to credit.
+
+---
+
+## Decisions
+
+- **Name: Heavy Construction** (19 Dec): a real term, a pun on the dense material, and not limited to planets.
+- **Godot and GDScript first** (19 Dec). If the gravity calculation gets too slow, only that part moves to C++ or C#.
+- **Start with a flat platform and 1 g everywhere** (19 Dec), before the round planet, because this is my first 3D game.
+- **Only simple shapes for now** (19 Dec), no outside assets.
+- **Public repository from the start** (19 Dec).
+
+## Open questions
+
+- If the game is sold later: is the newest version free somewhere too, or only older versions?
+- Should the license files also say that players own what they build?
+- What pushes the player to keep growing, besides the joy of building?
+- Should players get a "show gravity" view?
+
+---
+
+## For AI assistants
+
+- I'm still fairly new to Godot, and this is my first 3D game. Explain 3D ideas when they first come up.
+- **How we work on code:** you may write code here, but first say what you want to write and make sure I agree, or put it in a test script in `debug/` and tell me what to look for. For "how does Godot do X", give me the code and say exactly which file and where. **Stop and let me try** when a part needs real problem solving. When reviewing, tell me _why_, not just what.
+- **Keep the documentation up to date without asking:** README.md, LICENSE.md, PERMISSIONS.md and this guide. Ask me when something is unclear.
+- Keep each step small and testable: run the game (F5), see that it works, then commit. Give me a summary and description for each commit.
+- Make scene changes in the Godot editor, not by editing the `.tscn` text.
+- Ignore `.godot/` (Godot's cache).
