@@ -28,7 +28,7 @@ heavy_construction/
 ├── LICENSE.md           ← Prosperity Public License 3.0.0
 ├── PERMISSIONS.md       ← what I allow on top of the license
 ├── project_guide.md     ← this file
-├── main.tscn            ← the main scene (planned)
+├── main.tscn            ← the main scene
 ├── scenes/              ← other scenes, such as the player (planned)
 ├── scripts/             ← all .gd scripts (planned)
 └── debug/               ← test scenes and scripts, kept apart from the game (planned)
@@ -92,6 +92,17 @@ Godot's official style, the same as in my chess project.
 - Gravity is an acceleration: 9.8 metres per second, every second (m/s²). It's 1 g, and it's Godot's default.
 - A body's `get_gravity()` returns the gravity at that body as a direction and strength. Using it instead of a fixed "down" means the player's code can stay mostly the same when gravity changes later.
 
+**Godot's physics or my own?** (decided 20 Dec)
+
+| Part                          | Who does it | Why |
+| ----------------------------- | ----------- | --- |
+| Gravity (strength, direction) | Mine, later | Godot only has the same gravity everywhere, or gravity towards one point. It can't work out layers with gaps |
+| Player movement               | Mine        | `CharacterBody3D` only moves how my script tells it to |
+| Collisions                    | Godot (Jolt) | Finding contacts, sliding, stacking and friction in 3D is a big project of its own |
+
+- Loose objects (`RigidBody3D`) can use my gravity too: switch Godot's off with `gravity_scale = 0` and add mine.
+- For a plain round planet, Godot's point gravity and mine should give the same answer, so it's a good test for my function.
+
 ---
 
 ## Design
@@ -139,7 +150,9 @@ Godot's official style, the same as in my chess project.
 - [x] Project created: Godot 4.7, Compatibility renderer, Git repository with a first commit (19 Dec 2026).
 - [x] License, permissions, README and this guide (19 Dec, written by Claude).
 - **First playable: a flat world**
-  - [ ] 1. A platform with light, sky and a camera that stays still
+  - [x] 1. A platform with light, sky and a camera that stays still (19 Dec)
+    - [x] Changed `Main` from Node2D to Node3D (20 Dec)
+    - [x] Set the platform's size on its mesh instead of scaling the node (20 Dec)
   - [ ] 2. A player that falls, lands, walks and jumps with 1 g everywhere
   - [ ] 3. A camera that follows the player
 - **Then**
@@ -156,6 +169,8 @@ Godot's official style, the same as in my chess project.
 
 - **Repo = the `heavy_construction` folder** (the one with `project.godot`). Public.
 - **Commits:** start with a verb (Add, Fix, Move, Rename, Remove, Update), keep the summary around 50 characters, one change per commit. Say in the description who wrote what.
+- **Before every commit:** save the scene in Godot (Ctrl+S), or the change isn't in the file yet.
+- **Forgot something in the last commit?** If it isn't pushed yet, use GitHub Desktop → History → right-click the newest commit → Amend commit.
 - **Before every push:** check the file list. Anything pushed stays in the history, even if it's deleted later.
 - **Commit** `.import` and `.uid` files (Godot needs them). `.godot/` is ignored.
 - **License: Prosperity Public License 3.0.0,** the same as chess, with commercial licences by agreement. It can't be taken back for versions that are already public, but I own the game and can still sell any version.
@@ -171,6 +186,8 @@ Godot's official style, the same as in my chess project.
 - **Godot and GDScript first** (19 Dec). If the gravity calculation gets too slow, only that part moves to C++ or C#.
 - **Start with a flat platform and 1 g everywhere** (19 Dec), before the round planet, because this is my first 3D game.
 - **Only simple shapes for now** (19 Dec), no outside assets.
+- **Start with all of Godot's physics, then swap out only the gravity** (20 Dec). Collisions stay Godot's, unless they turn out not to be good enough.
+- **The player's origin is at its feet** (20 Dec): its mesh and collision shape sit 1 m above it. On a round planet, the feet are what points at the centre.
 - **Public repository from the start** (19 Dec).
 
 ## Open questions
