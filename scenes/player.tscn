@@ -20,3 +20,15 @@ mesh = SubResource("CapsuleMesh_f6oqg")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1093472303]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_ig7tw")
+
+[node name="CameraYaw" type="Node3D" parent="." unique_id=703073312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="CameraPitch" type="Node3D" parent="CameraYaw" unique_id=1272710387]
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 0, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraYaw/CameraPitch" unique_id=729819777]
+spring_length = 4.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraYaw/CameraPitch/SpringArm3D" unique_id=1518929532]
+current = true

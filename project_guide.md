@@ -74,6 +74,8 @@ Godot's official style, the same as in my chess project.
 | The shape   | `CollisionShape3D`                                           | What you bump into. It's invisible  |
 
 - Change sizes on the mesh and the shape (their **Size**), not with the node's Scale.
+- A `SpringArm3D` is like a selfie stick for the camera: it sweeps the camera's shape backwards from its own position, and if something is in the way, it puts the camera just in front of it, so the camera never ends up inside a wall. It positions the camera itself, so you set its **Spring Length** instead of moving the camera.
+- A `Marker3D` is an empty point that only shows up in the editor, for marking places like spawn points.
 - A 3D scene also needs a `Camera3D` and a light, or you see nothing when you run it. The light and sky in the editor are only a preview until you add them to the scene.
 
 **Simple shapes**
@@ -163,13 +165,14 @@ Godot's official style, the same as in my chess project.
   - [x] 2. A player that falls, lands, walks and jumps with 1 g everywhere (21 Dec)
     - `scenes/player.tscn` (CharacterBody3D, capsule, origin at its feet) and `scripts/player.gd` (Godot's basic movement template), WASD + Space in the Input Map, a few CSG cubes to jump on
     - [x] Go back to the start after falling off the edge (21 Dec, my own solution: `main.gd` checks the player's height and resets its position and velocity)
+    - [x] Start and respawn at a `Marker3D` called `SpawnPoint` (21 Dec)
   - [ ] 3. A camera that follows the player
     - [x] First version: `Camera3D` as a child of the player (21 Dec)
     - [ ] Turn the camera with the mouse (yaw and pitch nodes, SpringArm3D)
     - Plan: the camera is a child of the player and only uses rotations relative to the player, so it tilts along with the player when gravity changes direction later
 - **Then**
   - [ ] 4. A round planet, 100 m wide, that you can walk all the way around
-    - Spawn at a `Marker3D` placed in the editor instead of the player's starting position, and copy its rotation too, so the player starts upright on the curved surface. Falling off becomes "too far from the centre".
+    - Copy the spawn marker's rotation too, so the player starts upright on the curved surface. Falling off becomes "too far from the centre".
   - [ ] 5. One layer you can adjust, our own gravity function, and arrows that show gravity
   - [ ] 6. The repeating pattern tool with cut-outs
   - [ ] 7. Gravity containers and the debug recalculation button
