@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://jc8x3nx7pqdy"]
 
+[ext_resource type="PackedScene" uid="uid://di43mm26v6arn" path="res://scenes/player.tscn" id="1_ig7tw"]
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7dm0k"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -38,3 +40,26 @@ shape = SubResource("BoxShape3D_udx68")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1149050825]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 8, 14)
 current = true
+
+[node name="Player" parent="." unique_id=70673754 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=852306929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.179, 0.5, 5.162)
+use_collision = true
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=956025373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7228518, 1.9289894, -2.711091)
+use_collision = true
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="." unique_id=798185238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1907673, 1.0586076, 1.9093676)
+use_collision = true
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=690893295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12616062, 0.5, -7.572712)
+use_collision = true
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=399403487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12616062, 0.5, 7.8412275)
+use_collision = true

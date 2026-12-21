@@ -29,8 +29,8 @@ heavy_construction/
 ├── PERMISSIONS.md       ← what I allow on top of the license
 ├── project_guide.md     ← this file
 ├── main.tscn            ← the main scene
-├── scenes/              ← other scenes, such as the player (planned)
-├── scripts/             ← all .gd scripts (planned)
+├── scenes/              ← other scenes, such as the player
+├── scripts/             ← all .gd scripts
 └── debug/               ← test scenes and scripts, kept apart from the game (planned)
 ```
 
@@ -91,6 +91,13 @@ Godot's official style, the same as in my chess project.
 
 - Gravity is an acceleration: 9.8 metres per second, every second (m/s²). It's 1 g, and it's Godot's default.
 - A body's `get_gravity()` returns the gravity at that body as a direction and strength. Using it instead of a fixed "down" means the player's code can stay mostly the same when gravity changes later.
+
+**Turning the player with gravity (for the round planet, later)**
+
+- Turn the player a little each frame, so its up points away from gravity, and set `up_direction` to match, or `is_on_floor()` won't work.
+- The basic movement template assumes up is always world Y (`velocity.y`, `velocity.x`, `velocity.z`). On a planet, velocity has to be split into a part along "up" and a part along the ground.
+- Avoid functions that take a fixed `Vector3.UP`, such as `look_at()` without its up argument.
+- A sudden flip (gravity reversing under a platform) needs a chosen way to turn, such as rolling forward. A design question for later.
 
 **Godot's physics or my own?** (decided 20 Dec)
 
@@ -153,8 +160,11 @@ Godot's official style, the same as in my chess project.
   - [x] 1. A platform with light, sky and a camera that stays still (19 Dec)
     - [x] Changed `Main` from Node2D to Node3D (20 Dec)
     - [x] Set the platform's size on its mesh instead of scaling the node (20 Dec)
-  - [ ] 2. A player that falls, lands, walks and jumps with 1 g everywhere
+  - [x] 2. A player that falls, lands, walks and jumps with 1 g everywhere (21 Dec)
+    - `scenes/player.tscn` (CharacterBody3D, capsule, origin at its feet) and `scripts/player.gd` (Godot's basic movement template), WASD + Space in the Input Map, a few CSG cubes to jump on
+    - [ ] Go back to the start after falling off the edge (my own solution)
   - [ ] 3. A camera that follows the player
+    - Plan: the camera is a child of the player and only uses rotations relative to the player, so it tilts along with the player when gravity changes direction later
 - **Then**
   - [ ] 4. A round planet, 100 m wide, that you can walk all the way around
   - [ ] 5. One layer you can adjust, our own gravity function, and arrows that show gravity
@@ -187,7 +197,7 @@ Godot's official style, the same as in my chess project.
 - **Start with a flat platform and 1 g everywhere** (19 Dec), before the round planet, because this is my first 3D game.
 - **Only simple shapes for now** (19 Dec), no outside assets.
 - **Start with all of Godot's physics, then swap out only the gravity** (20 Dec). Collisions stay Godot's, unless they turn out not to be good enough.
-- **The player's origin is at its feet** (20 Dec): its mesh and collision shape sit 1 m above it. On a round planet, the feet are what points at the centre.
+- **The player's origin is at its feet** (20 Dec): its mesh and collision shape sit 1 m above it. On a round planet, the player turns around its feet, so they stay on the ground, and putting it on a surface only means setting its position to that point.
 - **Public repository from the start** (19 Dec).
 
 ## Open questions
