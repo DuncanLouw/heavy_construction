@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://jc8x3nx7pqdy"]
 
+[ext_resource type="Script" uid="uid://ovpsuodu2qll" path="res://scripts/main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://di43mm26v6arn" path="res://scenes/player.tscn" id="1_ig7tw"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7dm0k"]
@@ -20,6 +21,7 @@ size = Vector3(50, 1, 50)
 size = Vector3(50, 1, 50)
 
 [node name="Main" type="Node3D" unique_id=1383539076]
+script = ExtResource("1_0xm2m")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2136697077]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 9.234604, 0)
@@ -37,12 +39,12 @@ mesh = SubResource("BoxMesh_f6oqg")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Platform" unique_id=1654320574]
 shape = SubResource("BoxShape3D_udx68")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1149050825]
-transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 8, 14)
-current = true
-
 [node name="Player" parent="." unique_id=70673754 instance=ExtResource("1_ig7tw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1149050825]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 3.2230349, 3.45115)
+current = true
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=852306929]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.179, 0.5, 5.162)

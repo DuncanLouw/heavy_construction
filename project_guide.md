@@ -162,11 +162,14 @@ Godot's official style, the same as in my chess project.
     - [x] Set the platform's size on its mesh instead of scaling the node (20 Dec)
   - [x] 2. A player that falls, lands, walks and jumps with 1 g everywhere (21 Dec)
     - `scenes/player.tscn` (CharacterBody3D, capsule, origin at its feet) and `scripts/player.gd` (Godot's basic movement template), WASD + Space in the Input Map, a few CSG cubes to jump on
-    - [ ] Go back to the start after falling off the edge (my own solution)
+    - [x] Go back to the start after falling off the edge (21 Dec, my own solution: `main.gd` checks the player's height and resets its position and velocity)
   - [ ] 3. A camera that follows the player
+    - [x] First version: `Camera3D` as a child of the player (21 Dec)
+    - [ ] Turn the camera with the mouse (yaw and pitch nodes, SpringArm3D)
     - Plan: the camera is a child of the player and only uses rotations relative to the player, so it tilts along with the player when gravity changes direction later
 - **Then**
   - [ ] 4. A round planet, 100 m wide, that you can walk all the way around
+    - Spawn at a `Marker3D` placed in the editor instead of the player's starting position, and copy its rotation too, so the player starts upright on the curved surface. Falling off becomes "too far from the centre".
   - [ ] 5. One layer you can adjust, our own gravity function, and arrows that show gravity
   - [ ] 6. The repeating pattern tool with cut-outs
   - [ ] 7. Gravity containers and the debug recalculation button
