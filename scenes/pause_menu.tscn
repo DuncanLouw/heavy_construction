@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b6gexnkqikkuk"]
 
 [ext_resource type="Script" uid="uid://cmmknpgf5ei0j" path="res://scripts/pause_menu.gd" id="1_n87rw"]
+[ext_resource type="PackedScene" uid="uid://dy5foky0fpw6k" path="res://scenes/settings_menu.tscn" id="2_myx47"]
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=246100137]
 process_mode = 3
@@ -38,5 +39,11 @@ text = "Settings"
 layout_mode = 2
 text = "Quit"
 
+[node name="SettingsMenu" parent="Background/CenterContainer" unique_id=501605453 instance=ExtResource("2_myx47")]
+visible = false
+layout_mode = 2
+
 [connection signal="pressed" from="Background/CenterContainer/MainButtons/ContinueButton" to="." method="resume"]
+[connection signal="pressed" from="Background/CenterContainer/MainButtons/SettingsButton" to="." method="settings"]
 [connection signal="pressed" from="Background/CenterContainer/MainButtons/QuitButton" to="." method="quit"]
+[connection signal="closed" from="Background/CenterContainer/SettingsMenu" to="." method="_on_settings_menu_closed"]

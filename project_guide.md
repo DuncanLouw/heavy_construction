@@ -77,6 +77,8 @@ Godot's official style, the same as in my chess project.
 - A `SpringArm3D` is like a selfie stick for the camera: it sweeps the camera's shape backwards from its own position, and if something is in the way, it puts the camera just in front of it, so the camera never ends up inside a wall. It positions the camera itself, so you set its **Spring Length** instead of moving the camera.
 - A `Marker3D` is an empty point that only shows up in the editor, for marking places like spawn points.
 - Menus go on a `CanvasLayer`, which draws 2D on top of the 3D view. `get_tree().paused = true` stops physics and every node whose **Process Mode** (under **Node → Process**) isn't set to keep running.
+- **Signals: "call down, signal up".** A parent calls functions on its children (the pause menu calls `show()` on the settings). A child sends a signal to say something happened (the settings emit `closed`), and whoever uses it decides what to do. `emit()` only does something if a function is connected to the signal.
+- `get_viewport().set_input_as_handled()` uses up an input event, so nodes further up the tree don't get it too. Children get `_unhandled_input` before their parents.
 - Multiplying two `Vector3`s multiplies each part separately: `Vector3(1, -1, 1) * v` flips only the Y part.
 - A 3D scene also needs a `Camera3D` and a light, or you see nothing when you run it. The light and sky in the editor are only a preview until you add them to the scene.
 
@@ -172,7 +174,10 @@ Godot's official style, the same as in my chess project.
     - [x] First version: `Camera3D` as a child of the player (21 Dec)
     - [x] Turn the camera with the mouse (21 Dec): `CameraYaw` → `CameraPitch` → `SpringArm3D` → `Camera3D` inside `player.tscn`; WASD moves relative to the camera
   - [x] Pause menu (22 Dec): an `escape` input action (Esc) pauses and frees the mouse; `scenes/pause_menu.tscn` is a CanvasLayer with Process Mode **Always**, and Continue and Quit are connected straight to `resume()` and `quit()`
-  - [ ] Settings: mouse sensitivity slider, saved between runs (an autoload with a ConfigFile)
+  - [x] Settings (22 Dec): sliders for mouse sensitivity and camera tilt limit, saved between runs. Esc in the settings goes back to the pause menu (my design) and uses up the key press, so the game doesn't resume too.
+    - `scenes/settings_menu.tscn` with a Control root (not its own CanvasLayer), placed inside the pause menu, so a main menu can reuse it later. It sends a `closed` signal instead of knowing who opened it.
+    - `GameSettings` autoload (`scripts/game_settings.gd`) holds the values and saves them with a ConfigFile to `user://settings.cfg` (on Windows: `%APPDATA%\Godot\app_userdata\heavy_construction\`).
+    - Sensitivity 1.0 = 0.002 radians per mouse movement, the value that felt right for me.
     - Plan: the camera is a child of the player and only uses rotations relative to the player, so it tilts along with the player when gravity changes direction later
 - **Then**
   - [ ] 4. A round planet, 100 m wide, that you can walk all the way around

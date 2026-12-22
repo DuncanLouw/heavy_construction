@@ -16,7 +16,7 @@ You start on a tiny planet. When you run out of space, you build up, and you kee
 ## Plan
 
 - [x] A flat platform with normal gravity, a player that walks, and a camera that follows
-- [ ] A pause menu with settings
+- [x] A pause menu with settings
 - [ ] A small round planet you can walk all the way around
 - [ ] Layers around the planet, with gravity calculated from them
 - [ ] A tool that repeats one section around a whole layer

@@ -5,8 +5,8 @@ const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
 
-@export var mouse_sensitivity := 0.002
-@export var pitch_limit_degrees := 100.0
+const MOUSE_TURN := 0.002
+const PITCH_LIMIT_DEGREES := 100.0
 
 @onready var camera_yaw: Node3D = $CameraYaw
 @onready var camera_pitch: Node3D = $CameraYaw/CameraPitch
@@ -21,9 +21,10 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		camera_yaw.rotation.y -= event.screen_relative.x * mouse_sensitivity
-		camera_pitch.rotation.x -= event.screen_relative.y * mouse_sensitivity
-		var limit := deg_to_rad(pitch_limit_degrees)
+		var turn := MOUSE_TURN * GameSettings.mouse_sensitivity
+		camera_yaw.rotation.y -= event.screen_relative.x * turn
+		camera_pitch.rotation.x -= event.screen_relative.y * turn
+		var limit := deg_to_rad(GameSettings.pitch_limit_degrees)
 		camera_pitch.rotation.x = clampf(camera_pitch.rotation.x, -limit, limit)
 
 
