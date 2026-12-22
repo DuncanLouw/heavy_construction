@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ovpsuodu2qll" path="res://scripts/main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://di43mm26v6arn" path="res://scenes/player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://b6gexnkqikkuk" path="res://scenes/pause_menu.tscn" id="3_h2yge"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7dm0k"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -50,6 +51,26 @@ use_collision = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7228518, 1.9289894, -2.711091)
 use_collision = true
 
+[node name="CSGBox3D8" type="CSGBox3D" parent="." unique_id=730455218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.15497, 1.9289894, -2.711091)
+use_collision = true
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="." unique_id=516458914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.938523, 1.9289894, -2.711091)
+use_collision = true
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="." unique_id=936401422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.330513, 1.9289894, -2.711091)
+use_collision = true
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="." unique_id=1494244470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.330513, 0.5654001, 0.5473709)
+use_collision = true
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="." unique_id=1935402608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.330513, 1.0885415, -1.0099659)
+use_collision = true
+
 [node name="CSGBox3D7" type="CSGBox3D" parent="." unique_id=798185238]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1907673, 1.0586076, 1.9093676)
 use_collision = true
@@ -64,3 +85,5 @@ use_collision = true
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1809263750]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+
+[node name="PauseMenu" parent="." unique_id=246100137 instance=ExtResource("3_h2yge")]

@@ -76,6 +76,8 @@ Godot's official style, the same as in my chess project.
 - Change sizes on the mesh and the shape (their **Size**), not with the node's Scale.
 - A `SpringArm3D` is like a selfie stick for the camera: it sweeps the camera's shape backwards from its own position, and if something is in the way, it puts the camera just in front of it, so the camera never ends up inside a wall. It positions the camera itself, so you set its **Spring Length** instead of moving the camera.
 - A `Marker3D` is an empty point that only shows up in the editor, for marking places like spawn points.
+- Menus go on a `CanvasLayer`, which draws 2D on top of the 3D view. `get_tree().paused = true` stops physics and every node whose **Process Mode** (under **Node → Process**) isn't set to keep running.
+- Multiplying two `Vector3`s multiplies each part separately: `Vector3(1, -1, 1) * v` flips only the Y part.
 - A 3D scene also needs a `Camera3D` and a light, or you see nothing when you run it. The light and sky in the editor are only a preview until you add them to the scene.
 
 **Simple shapes**
@@ -166,9 +168,11 @@ Godot's official style, the same as in my chess project.
     - `scenes/player.tscn` (CharacterBody3D, capsule, origin at its feet) and `scripts/player.gd` (Godot's basic movement template), WASD + Space in the Input Map, a few CSG cubes to jump on
     - [x] Go back to the start after falling off the edge (21 Dec, my own solution: `main.gd` checks the player's height and resets its position and velocity)
     - [x] Start and respawn at a `Marker3D` called `SpawnPoint` (21 Dec)
-  - [ ] 3. A camera that follows the player
+  - [x] 3. A camera that follows the player (21 Dec)
     - [x] First version: `Camera3D` as a child of the player (21 Dec)
-    - [ ] Turn the camera with the mouse (yaw and pitch nodes, SpringArm3D)
+    - [x] Turn the camera with the mouse (21 Dec): `CameraYaw` → `CameraPitch` → `SpringArm3D` → `Camera3D` inside `player.tscn`; WASD moves relative to the camera
+  - [x] Pause menu (22 Dec): an `escape` input action (Esc) pauses and frees the mouse; `scenes/pause_menu.tscn` is a CanvasLayer with Process Mode **Always**, and Continue and Quit are connected straight to `resume()` and `quit()`
+  - [ ] Settings: mouse sensitivity slider, saved between runs (an autoload with a ConfigFile)
     - Plan: the camera is a child of the player and only uses rotations relative to the player, so it tilts along with the player when gravity changes direction later
 - **Then**
   - [ ] 4. A round planet, 100 m wide, that you can walk all the way around
@@ -205,6 +209,8 @@ Godot's official style, the same as in my chess project.
 - **Start with all of Godot's physics, then swap out only the gravity** (20 Dec). Collisions stay Godot's, unless they turn out not to be good enough.
 - **The player's origin is at its feet** (20 Dec): its mesh and collision shape sit 1 m above it. On a round planet, the player turns around its feet, so they stay on the ground, and putting it on a surface only means setting its position to that point.
 - **Public repository from the start** (19 Dec).
+- **Camera tilt limit 100°, not below 90°** (22 Dec): you can look a bit past straight down or up, to see things from more angles. It works because yaw and pitch are separate nodes. The view only starts to look upside down past about 140°.
+- **A pause menu with settings before more gameplay** (21 Dec): mouse sensitivity needs to be adjustable, because it depends on the mouse's DPI.
 
 ## Open questions
 

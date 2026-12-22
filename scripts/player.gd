@@ -5,7 +5,7 @@ const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
 
-@export var mouse_sensitivity := 0.005
+@export var mouse_sensitivity := 0.002
 @export var pitch_limit_degrees := 100.0
 
 @onready var camera_yaw: Node3D = $CameraYaw
