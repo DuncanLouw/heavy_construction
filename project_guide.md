@@ -179,6 +179,8 @@ Godot's official style, the same as in my chess project.
     - `GameSettings` autoload (`scripts/game_settings.gd`) holds the values and saves them with a ConfigFile to `user://settings.cfg` (on Windows: `%APPDATA%\Godot\app_userdata\heavy_construction\`).
     - Sensitivity 1.0 = 0.002 radians per mouse movement, the value that felt right for me.
     - Plan: the camera is a child of the player and only uses rotations relative to the player, so it tilts along with the player when gravity changes direction later
+  - [x] Movement options (23 Dec): `has_air_control` switches between control in the air (true, the old movement) and keeping your momentum (false). `is_jetpack_active` flies where the camera points (looking far enough down flies backwards, on purpose) and hovers when no key is held; holding jump flies up. Holding jump also jumps again each time you land. Both are `@export` for now.
+    - [ ] A way to switch them while playing (a key for the jetpack, a setting for air control)
 - **Then**
   - [ ] 4. A round planet, 100 m wide, that you can walk all the way around
     - Copy the spawn marker's rotation too, so the player starts upright on the curved surface. Falling off becomes "too far from the centre".
@@ -215,6 +217,7 @@ Godot's official style, the same as in my chess project.
 - **The player's origin is at its feet** (20 Dec): its mesh and collision shape sit 1 m above it. On a round planet, the player turns around its feet, so they stay on the ground, and putting it on a surface only means setting its position to that point.
 - **Public repository from the start** (19 Dec).
 - **Camera tilt limit 100°, not below 90°** (22 Dec): you can look a bit past straight down or up, to see things from more angles. It works because yaw and pitch are separate nodes. The view only starts to look upside down past about 140°.
+- **Air control is a choice** (23 Dec, replaces "no moving in the air" from 22 Dec): keeping only your momentum in the air turned out hard to control, so players can choose between momentum and control. A jetpack adds flying on top of either.
 - **A pause menu with settings before more gameplay** (21 Dec): mouse sensitivity needs to be adjustable, because it depends on the mouse's DPI.
 
 ## Open questions

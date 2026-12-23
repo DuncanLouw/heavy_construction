@@ -12,6 +12,7 @@ material = SubResource("StandardMaterial3D_60tll")
 
 [node name="Player" type="CharacterBody3D" unique_id=70673754]
 script = ExtResource("1_3vyb7")
+is_jetpack_active = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1973650848]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

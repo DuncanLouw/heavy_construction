@@ -6,13 +6,13 @@ const JUMP_VELOCITY = 4.5
 
 
 const MOUSE_TURN := 0.002
-const PITCH_LIMIT_DEGREES := 100.0
+
+@export var is_jetpack_active := false
+@export var has_air_control := false
 
 @onready var camera_yaw: Node3D = $CameraYaw
 @onready var camera_pitch: Node3D = $CameraYaw/CameraPitch
 @onready var spring_arm: SpringArm3D = $CameraYaw/CameraPitch/SpringArm3D
-
-
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -33,18 +33,29 @@ func _physics_process(delta):
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	# Handle jump.
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-
+	var direction: Vector3
+	
 	# Get the input direction and handle the movement/deceleration.
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	var direction = (camera_yaw.global_basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	if is_jetpack_active:
+		direction = (camera_pitch.global_basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+		velocity.y = direction.y * SPEED
+	elif is_on_floor() or has_air_control:
+		direction = (camera_yaw.global_basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	
+	
 	if direction:
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED
-	else:
+	elif is_on_floor() or has_air_control or is_jetpack_active:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
+	
+	# Handle jump.
+	if Input.is_action_pressed("jump"):
+		if is_on_floor():
+			velocity.y = JUMP_VELOCITY
+		elif is_jetpack_active:
+			velocity.y = JUMP_VELOCITY
 
 	move_and_slide()
