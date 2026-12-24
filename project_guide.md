@@ -178,11 +178,16 @@ Godot's official style, the same as in my chess project.
     - `scenes/settings_menu.tscn` with a Control root (not its own CanvasLayer), placed inside the pause menu, so a main menu can reuse it later. It sends a `closed` signal instead of knowing who opened it.
     - `GameSettings` autoload (`scripts/game_settings.gd`) holds the values and saves them with a ConfigFile to `user://settings.cfg` (on Windows: `%APPDATA%\Godot\app_userdata\heavy_construction\`).
     - Sensitivity 1.0 = 0.002 radians per mouse movement, the value that felt right for me.
+    - A **Save** button saves (23 Dec, my change); Back no longer saves.
+    - [ ] Settings only change when Save is pressed (my idea, 23 Dec): the sliders hold the unsaved values, `open()` refreshes them each time the menu opens, and Back just closes. A "save before leaving?" pop-up maybe later.
     - Plan: the camera is a child of the player and only uses rotations relative to the player, so it tilts along with the player when gravity changes direction later
   - [x] Movement options (23 Dec): `has_air_control` switches between control in the air (true, the old movement) and keeping your momentum (false). `is_jetpack_active` flies where the camera points (looking far enough down flies backwards, on purpose) and hovers when no key is held; holding jump flies up. Holding jump also jumps again each time you land. Both are `@export` for now.
-    - [ ] A way to switch them while playing (a key for the jetpack, a setting for air control)
+    - [ ] Air control as a setting (a CheckBox, saved in `GameSettings`)
+    - [ ] A key to switch the jetpack on and off
 - **Then**
   - [ ] 4. A round planet, 100 m wide, that you can walk all the way around
+    - Turn the player towards the new "up" gradually, at a maximum number of degrees per second (a setting), instead of snapping, which would be disorienting where gravity swaps (my idea, 23 Dec). Maybe don't turn at all when gravity is very weak, because its direction jumps around there.
+    - Exactly opposite gravity (a full flip) just picks a way to turn (my idea, 23 Dec). The code has to choose a fixed turning axis then, such as the player's sideways axis, because the usual way of finding one gives a zero-length axis.
     - Copy the spawn marker's rotation too, so the player starts upright on the curved surface. Falling off becomes "too far from the centre".
   - [ ] 5. One layer you can adjust, our own gravity function, and arrows that show gravity
   - [ ] 6. The repeating pattern tool with cut-outs

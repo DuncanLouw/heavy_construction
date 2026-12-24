@@ -48,10 +48,21 @@ value = 100.0
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="BackButton" type="Button" parent="." unique_id=233229248]
+[node name="ButtonsRow" type="HBoxContainer" parent="." unique_id=1119449453]
 layout_mode = 2
+
+[node name="BackButton" type="Button" parent="ButtonsRow" unique_id=233229248]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Back"
+
+[node name="SaveSettingsButton" type="Button" parent="ButtonsRow" unique_id=1270881512]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Save"
 
 [connection signal="value_changed" from="SensitivityRow/SensitivitySlider" to="." method="_on_sensitivity_slider_value_changed"]
 [connection signal="value_changed" from="TiltRow/TiltSlider" to="." method="_on_tilt_slider_value_changed"]
-[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="ButtonsRow/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="ButtonsRow/SaveSettingsButton" to="." method="_on_save_settings_button_pressed"]

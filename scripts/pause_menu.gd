@@ -29,7 +29,7 @@ func resume() -> void:
 
 func settings() -> void:
 	main_buttons.hide()
-	setting_menu.show()
+	setting_menu.open()
 
 
 func _on_settings_menu_closed() -> void:
